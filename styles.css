@@ -1,0 +1,106 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent; /* Prevents flash on tap */
+}
+
+body {
+  background: black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+#gameContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#score {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+canvas {
+  border: 1px solid white;
+}
+
+#gameOver {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 24px;
+  display: none;
+}
+
+#restartBtn {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#restartBtn:hover {
+  background: #45a049;
+}
+
+#instructions {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Hide mobile controls by default */
+#mobile-controls {
+  display: none;
+}
+
+/* --- Styles for Mobile Devices --- */
+@media (max-width: 768px) {
+  #instructions {
+    font-size: 12px;
+  }
+  
+  #mobile-controls {
+    display: grid;
+    grid-template-areas:
+      ". up ."
+      "left . right"
+      ". down .";
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  #mobile-controls button {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    background-color: #333;
+    color: white;
+    border: 2px solid #555;
+    border-radius: 15px;
+    cursor: pointer;
+    user-select: none; /* Prevents text selection on repeated taps */
+  }
+  
+  #mobile-controls button:active {
+      background-color: #555;
+  }
+  
+  /* Place buttons in their grid areas */
+  #btn-up { grid-area: up; }
+  #btn-left { grid-area: left; }
+  #btn-right { grid-area: right; }
+  #btn-down { grid-area: down; }
+}
